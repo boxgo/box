@@ -18,12 +18,29 @@ type (
 
 func newRedis(cfg *Config) *Redis {
 	client := redis.NewUniversalClient(&redis.UniversalOptions{
-		MasterName:   cfg.MasterName,
-		Addrs:        cfg.Address,
-		Password:     cfg.Password,
-		DB:           cfg.DB,
-		PoolSize:     cfg.PoolSize,
-		MinIdleConns: cfg.MinIdleConnCnt,
+		MasterName:            cfg.MasterName,
+		Addrs:                 cfg.Address,
+		Password:              cfg.Password,
+		DB:                    cfg.DB,
+		PoolSize:              cfg.PoolSize,
+		MinIdleConns:          cfg.MinIdleConnCnt,
+		MaxRetries:            cfg.MaxRetries,
+		MaxRedirects:          cfg.MaxRedirects,
+		ContextTimeoutEnabled: cfg.ContextTimeoutEnabled,
+		ClientName:            cfg.ClientName,
+		Username:              cfg.Username,
+		SentinelUsername:      cfg.SentinelUsername,
+		SentinelPassword:      cfg.SentinelPassword,
+		DialTimeout:           cfg.DialTimeout,
+		ReadTimeout:           cfg.ReadTimeout,
+		WriteTimeout:          cfg.WriteTimeout,
+		MinRetryBackoff:       cfg.MinRetryBackoff,
+		MaxRetryBackoff:       cfg.MaxRetryBackoff,
+		PoolTimeout:           cfg.PoolTimeout,
+		MaxIdleConns:          cfg.MaxIdleConns,
+		MaxActiveConns:        cfg.MaxActiveConns,
+		ConnMaxIdleTime:       cfg.ConnMaxIdleTime,
+		ConnMaxLifetime:       cfg.ConnMaxLifetime,
 	})
 
 	client.AddHook(newMetric(cfg))
